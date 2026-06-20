@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Hour Sessions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;500&display=swap');
+
+  :root {
+    --sand: #FDF6E9;
+    --teal: #1B4D4A;
+    --papaya: #E8743B;
+    --ink: #0D2B2A;
+    --rope: #C9A876;
+    --sand-dim: #F4EAD6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Archivo', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: linear-gradient(165deg, #1B4D4A 0%, #1B4D4A 38%, #C9622E 78%, #E8743B 100%);
+    color: var(--sand);
+    padding: 14vh 6% 7vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 120%;
+    height: 40%;
+    background: radial-gradient(ellipse at 50% 100%, rgba(253,246,233,0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--papaya);
+    box-shadow: 0 0 0 0 rgba(232,116,59,0.6);
+    animation: pulse 2.2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(232,116,59,0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(232,116,59,0); }
+    100% { box-shadow: 0 0 0 0 rgba(232,116,59,0); }
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 350;
+    color: var(--papaya);
+    display: block;
+  }
+
+  .hero p.sub {
+    margin-top: 1.2rem;
+    font-size: 1.02rem;
+    max-width: 32ch;
+    opacity: 0.92;
+  }
+
+  .hero-cta {
+    margin-top: 2.2rem;
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.95rem 1.5rem;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+
+  .btn-primary {
+    background: var(--sand);
+    color: var(--ink);
+  }
+  .btn-primary:hover { opacity: 0.92; }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(253,246,233,0.45);
+    color: var(--sand);
+  }
+
+  /* ---------- STRIP ---------- */
+  .strip {
+    background: var(--ink);
+    color: var(--sand-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    padding: 0.7rem 6%;
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  /* ---------- PACKAGES ---------- */
+  .section {
+    padding: 4.5rem 6% 3rem;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--papaya);
+    margin-bottom: 0.6rem;
+  }
+
+  .section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .section .lede {
+    color: rgba(13,43,42,0.62);
+    font-size: 0.95rem;
+    max-width: 38ch;
+    margin-bottom: 2.2rem;
+  }
+
+  .pkg {
+    border: 1px solid rgba(13,43,42,0.12);
+    border-radius: 10px;
+    padding: 1.5rem 1.4rem;
+    margin-bottom: 1rem;
+    position: relative;
+    background: white;
+  }
+
+  .pkg.featured {
+    border: 1.5px solid var(--teal);
+    background: linear-gradient(180deg, rgba(27,77,74,0.04), transparent);
+  }
+
+  .pkg-tag {
+    position: absolute;
+    top: -10px;
+    right: 1.2rem;
+    background: var(--papaya);
+    color: var(--sand);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .pkg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+
+  .pkg-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+
+  .pkg-price {
+    font-family: 'Space Mono', monospace;
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--teal);
+  }
+
+  .pkg-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(13,43,42,0.5);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.8rem;
+  }
+
+  .pkg ul {
+    list-style: none;
+    font-size: 0.88rem;
+    color: rgba(13,43,42,0.78);
+  }
+
+  .pkg li {
+    padding-left: 1.1rem;
+    position: relative;
+    margin-bottom: 0.35rem;
+  }
+
+  .pkg li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rope);
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps {
+    background: var(--sand-dim);
+  }
+
+  .step-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--rope);
+    flex-shrink: 0;
+    width: 1.6rem;
+  }
+
+  .step-row h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .step-row p {
+    font-size: 0.86rem;
+    color: rgba(13,43,42,0.62);
+  }
+
+  /* ---------- FOOTER / FINAL CTA ---------- */
+  .final {
+    background: var(--teal);
+    color: var(--sand);
+    text-align: center;
+    padding: 4rem 6%;
+  }
+
+  .final h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .final p {
+    opacity: 0.85;
+    font-size: 0.9rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .final .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .legal {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(13,43,42,0.4);
+    padding: 1.4rem 6% 2.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-eyebrow::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-eyebrow">Booking today &amp; tomorrow</div>
+    <h1>You're already<br>at the beach.<em>Take the photo home too.</em></h1>
+    <p class="sub">15-minute golden hour sessions, right above the beach. Edited gallery in your inbox by tomorrow.</p>
+    <div class="hero-cta">
+      <a href="sms:+15094370398?body=Hi!%20I%27d%20like%20to%20book%20a%20photo%20session." class="btn btn-primary">Text to book →</a>
+      <a href="#packages" class="btn btn-ghost">See prices</a>
+    </div>
+  </section>
+
+  <div class="strip">
+    <span>Permitted &amp; insured</span>
+    <span>Local &amp; permitted</span>
+  </div>
+
+  <section class="section" id="packages">
+    <div class="section-label">Sessions</div>
+    <h2>Pick your light.</h2>
+    <p class="lede">Every package includes a private online gallery and full-resolution downloads.</p>
+
+    <div class="pkg">
+      <div class="pkg-top">
+        <span class="pkg-name">Quick Look</span>
+        <span class="pkg-price">$250</span>
+      </div>
+      <div class="pkg-meta">20 MIN · 1 BEACH SPOT</div>
+      <ul>
+        <li>20 edited photos</li>
+        <li>Couples, friends, or solo</li>
+        <li>Gallery delivered in 48 hrs</li>
+      </ul>
+    </div>
+
+    <div class="pkg featured">
+      <span class="pkg-tag">Most booked</span>
+      <div class="pkg-top">
+        <span class="pkg-name">Golden Hour</span>
+        <span class="pkg-price">$450</span>
+      </div>
+      <div class="pkg-meta">45 MIN · 2–3 SPOTS · SUNSET TIMED</div>
+      <ul>
+        <li>40 edited photos</li>
+        <li>Beachfront + shoreline spots</li>
+        <li>Timed to last light</li>
+        <li>Gallery delivered in 24 hrs</li>
+      </ul>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-top">
+        <span class="pkg-name">Family / Group</span>
+        <span class="pkg-price">$600</span>
+      </div>
+      <div class="pkg-meta">60 MIN · UP TO 8 PEOPLE</div>
+      <ul>
+        <li>60 edited photos</li>
+        <li>Multiple group + individual combos</li>
+        <li>Gallery delivered in 48 hrs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section steps">
+    <div class="section-label">How it works</div>
+    <h2>No appointment needed.</h2>
+
+    <div class="step-row">
+      <span class="step-num">1</span>
+      <div>
+        <h3>Text the number above</h3>
+        <p>Tell me how many people and roughly when — today, tonight, tomorrow.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <span class="step-num">2</span>
+      <div>
+        <h3>Meet at the beach</h3>
+        <p>I'll send a pin for the exact spot. No studio, no setup wait.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <span class="step-num">3</span>
+      <div>
+        <h3>Shoot for 20–60 min</h3>
+        <p>Relaxed, walking poses — not stiff lineup shots.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <span class="step-num">4</span>
+      <div>
+        <h3>Get your gallery</h3>
+        <p>Edited, downloadable, ready to post before you fly home.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>The light won't wait.</h2>
+    <p>Most golden hour slots fill same-day. Text now to lock in tonight's session.</p>
+    <a href="sms:+15094370398?body=Hi!%20I%27d%20like%20to%20book%20a%20photo%20session." class="btn btn-primary">Text +1 (509) 437-0398 →</a>
+  </section>
+
+  <div class="legal">Permitted &amp; insured · Shot on public beach access</div>
+
+</div>
+</body>
+</html>
